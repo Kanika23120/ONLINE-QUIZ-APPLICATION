@@ -15,17 +15,6 @@ HTML – Structure of the webpage
 CSS – Styling and layout
 JavaScript – Logic and interactivity
 
-📂 Project Structure
-Bash
-index.html
-This is a single-file project where HTML, CSS, and JavaScript are included together.
-
-▶️ How to Run
-Download or clone the repository
-Open index.html in any browser
-Start answering the quiz
-Click Submit to see your score
-
 📸 Output
 Displays questions with options
 Allows selecting answers
