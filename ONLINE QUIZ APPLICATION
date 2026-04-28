@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Online Quiz App</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #eef2f3;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    #quiz {
+      width: 60%;
+      margin: auto;
+    }
+
+    .question {
+      background: white;
+      margin: 15px;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      background: green;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: darkgreen;
+    }
+
+    #result {
+      margin-top: 20px;
+      color: blue;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🧠 Online Quiz</h1>
+
+<div id="quiz"></div>
+
+<button onclick="submitQuiz()">Submit Quiz</button>
+
+<h2 id="result"></h2>
+
+<script>
+  // Questions (acts like server data)
+  const questions = [
+    {
+      question: "What is 5 + 3?",
+      options: ["6", "8", "10", "12"],
+      answer: "8"
+    },
+    {
+      question: "Which language runs in browser?",
+      options: ["Python", "Java", "C", "JavaScript"],
+      answer: "JavaScript"
+    },
+    {
+      question: "Capital of Tamil Nadu?",
+      options: ["Madurai", "Chennai", "Coimbatore", "Salem"],
+      answer: "Chennai"
+    }
+  ];
+
+  // Load questions
+  function loadQuiz() {
+    const quizDiv = document.getElementById("quiz");
+
+    questions.forEach((q, index) => {
+      let html = `<div class="question">
+        <p><b>Q${index + 1}:</b> ${q.question}</p>`;
+
+      q.options.forEach(option => {
+        html += `
+          <label>
+            <input type="radio" name="q${index}" value="${option}">
+            ${option}
+          </label><br>`;
+      });
+
+      html += "</div>";
+      quizDiv.innerHTML += html;
+    });
+  }
+
+  // Submit
+  function submitQuiz() {
+    let score = 0;
+
+    questions.forEach((q, index) => {
+      const selected = document.querySelector(`input[name="q${index}"]:checked`);
+
+      if (selected && selected.value === q.answer) {
+        score++;
+      }
+    });
+
+    document.getElementById("result").innerText =
+      `🎯 Your Score: ${score} / ${questions.length}`;
+  }
+
+  // Load on start
+  loadQuiz();
+</script>
+
+</body>
+</html>
